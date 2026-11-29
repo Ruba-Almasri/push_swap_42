@@ -11,4 +11,4 @@ int is_sorted(t_stack *stack)
 		stack=stack->next;
 	}
 	return(1);
-}
+}//comment
