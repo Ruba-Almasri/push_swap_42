@@ -51,4 +51,14 @@ void sort_adaptive(t_stack **a,t_stack **b);
 void sort_simple(t_stack **a,t_stack **b);
 void sort_medium(t_stack **a,t_stack **b);
 void sort_complex(t_stack **a,t_stack **b);
+
+//operations
+void ra(t_stack **stack_a);
+void ra(t_stack **stack_b);
+void rr(t_stack **stack_a, t_stack **stack_b);
+void rra(t_stack **stack_a);
+void rrr(t_stack **stack_a, t_stack **stack_b);
+void sa(t_stack **stack_a);
+void sb(t_stack **stack_b);
+void ss(t_stack **stack_a, t_stack **stack_b);
 #endif
