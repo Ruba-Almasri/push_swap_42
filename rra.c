@@ -19,7 +19,7 @@ void rra(t_stack **stack_a)
     *stack_a = last;
     before_last->next = NULL;
 }
-
+/*
 #include <stdio.h>
 int main(){
     t_stack *head;
@@ -53,4 +53,4 @@ int main(){
         free(tmp);
         tmp = head;
     }
-}
+}*/

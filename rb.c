@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-void ra(t_stack **stack_b)
+void rb(t_stack **stack_b)
 {
     t_stack *last;
     t_stack *first;
