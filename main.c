@@ -64,6 +64,7 @@ static int handel_arg(char *argv,t_stack **stack,t_strategy *strategy,int *bench
 	free_split(ssplit);
 	return(0);
 }
+// main code
 int main(int argc,char **argv)
 {
 	int i;
