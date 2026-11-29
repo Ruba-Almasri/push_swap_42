@@ -1,9 +1,9 @@
 #include "push_swap.h"
 
-static long count_mistakes(t_stack *node)
+static double count_mistakes(t_stack *node)
 {
 	t_stack *cmp;
-	long mistakes;
+	double mistakes;
 
 	mistakes = 0;
 	cmp = node->next;
@@ -17,9 +17,9 @@ static long count_mistakes(t_stack *node)
 }
 double calc_disorder(t_stack *stack)
 {
-	long mistakes;
-	long total;
-	long size;
+	double mistakes;
+	double total;
+	int size;
 
 	mistakes = 0;
 	total = 0;
@@ -32,5 +32,5 @@ double calc_disorder(t_stack *stack)
 		mistakes += count_mistakes(stack);
 		stack = stack->next;
 	}
-	return((double)mistakes/(double)total);
+	return (mistakes/total);
 }

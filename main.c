@@ -73,6 +73,7 @@ int main(int argc,char **argv)
 	t_strategy strategy;
 	int bench;
 	double disorder;
+	t_stack *tmp;
 
 	if(argc <2)
 		return(0);
@@ -92,9 +93,41 @@ int main(int argc,char **argv)
 		return(print_error(&stack,NULL));
 	_index(stack);
 	disorder = calc_disorder(stack);
-	printf("%.2f",disorder);
 	if(!is_sorted(stack))
 		choose_algorithm(&stack,&stack_b,strategy);
+	sa(&stack);
+    tmp = stack;
+    while (tmp)
+    {
+        printf("%d ", tmp->content);
+        tmp = tmp->next;
+    }
+	printf("\n");
+	sb(&stack);
+    tmp = stack;
+    while (tmp)
+    {
+        printf("%d ", tmp->content);
+        tmp = tmp->next;
+    }
+	printf("\n");
+	add_back(&stack_b,new_node(1));
+	add_back(&stack_b,new_node(2));
+	ss(&stack,&stack_b);
+    tmp = stack_b;
+    while (tmp)
+    {
+        printf("%d ", tmp->content);
+        tmp = tmp->next;
+    }
+printf("\n");
+	ra(&stack);
+    tmp = stack;
+    while (tmp)
+    {
+        printf("%d ", tmp->content);
+        tmp = tmp->next;
+    }
 	if(bench)
 	{
 			//bench function
