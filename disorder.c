@@ -1,36 +1,49 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   disorder.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rualmasr <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/29 16:02:31 by rualmasr          #+#    #+#             */
+/*   Updated: 2026/11/29 16:59:46 by rualmasr         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-static double count_mistakes(t_stack *node)
+static double	count_mistakes(t_stack *node)
 {
-	t_stack *cmp;
-	double mistakes;
+	t_stack	*cmp;
+	double	mistakes;
 
 	mistakes = 0;
-	cmp = node->next;
-	while(cmp)
+	cmp = node -> next;
+	while (cmp)
 	{
-		if(node->content > cmp->content)
+		if (node -> content > cmp -> content)
 			mistakes++;
-		cmp= cmp-> next;
+		cmp = cmp -> next;
 	}
-	return(mistakes);
+	return (mistakes);
 }
-double calc_disorder(t_stack *stack)
+
+double	calc_disorder(t_stack *stack)
 {
-	double mistakes;
-	double total;
-	int size;
+	double	mistakes;
+	double	total;
+	int		size;
 
 	mistakes = 0;
 	total = 0;
 	size = stack_size(stack);
-	if(size < 2)
-		return(0.0);
-	total = size * (size-1)/2;
-	while(stack)
+	if (size < 2)
+		return (0.00);
+	total = size * (size - 1) / 2;
+	while (stack)
 	{
 		mistakes += count_mistakes(stack);
-		stack = stack->next;
+		stack = stack -> next;
 	}
-	return (mistakes/total);
+	return (mistakes / total);
 }

@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rualmasr <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/29 16:06:02 by rualmasr          #+#    #+#             */
+/*   Updated: 2026/11/29 16:06:03 by rualmasr         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 void free_split(char **ssplit)
@@ -93,41 +105,16 @@ int main(int argc,char **argv)
 		return(print_error(&stack,NULL));
 	_index(stack);
 	disorder = calc_disorder(stack);
+	printf("%.2f\n",disorder);
 	if(!is_sorted(stack))
 		choose_algorithm(&stack,&stack_b,strategy);
-	sa(&stack);
     tmp = stack;
     while (tmp)
     {
-        printf("%d ", tmp->content);
+        printf("%d -> %d\n", tmp->index ,tmp->content);
         tmp = tmp->next;
     }
-	printf("\n");
-	sb(&stack);
-    tmp = stack;
-    while (tmp)
-    {
-        printf("%d ", tmp->content);
-        tmp = tmp->next;
-    }
-	printf("\n");
-	add_back(&stack_b,new_node(1));
-	add_back(&stack_b,new_node(2));
-	ss(&stack,&stack_b);
-    tmp = stack_b;
-    while (tmp)
-    {
-        printf("%d ", tmp->content);
-        tmp = tmp->next;
-    }
-printf("\n");
-	ra(&stack);
-    tmp = stack;
-    while (tmp)
-    {
-        printf("%d ", tmp->content);
-        tmp = tmp->next;
-    }
+	
 	if(bench)
 	{
 			//bench function
