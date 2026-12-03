@@ -20,6 +20,24 @@ typedef enum e_strategy
 	COMPLEX=3
 } t_strategy;
 
+typedef struct bench
+{
+	double disorder;
+	char *strategy;
+	int total_ops;
+	int sa;
+	int sb;
+	int ss;
+	int pa;
+	int pb;
+	int ra;
+	int rb;
+	int rr;
+	int rra;
+	int rrb;
+	int rrr;
+} t_bench;
+
 //part 1
 void add_back(t_stack **stack,t_stack *node);
 void	free_stack(t_stack **stack);
@@ -38,30 +56,32 @@ size_t	ft_strlen(const char *s);
 char	*ft_substr(char const *s, unsigned int start, size_t len);
 void free_split(char **ssplit);
 //part 4(check_flags+index+check sort)
-int check_flags(char *s,t_strategy *strategy,int *bench);
+int check_flags(char *s,t_strategy *strategy,int *b, t_bench *bench);
 void _index(t_stack *stack);
 int is_sorted(t_stack *stack);
 
 //choose algorithm
-void choose_algorithm(t_stack **a,t_stack **b,t_strategy strategy);
-double calc_disorder(t_stack *stack);
+void choose_algorithm(t_stack **a, t_stack **b, t_strategy strategy, t_bench *bench);
+double calc_disorder(t_stack *stack, t_bench *bench);
 
 //algorithm
-void sort_adaptive(t_stack **a,t_stack **b);
+void sort_adaptive(t_stack **a,t_stack **b, t_bench *bench);
 void sort_simple(t_stack **a,t_stack **b);
 void sort_medium(t_stack **a,t_stack **b);
 void sort_complex(t_stack **a,t_stack **b);
 
 //operations
+void ra(t_stack **stack_a, t_bench *bench);
+void rb(t_stack **stack_b, t_bench *bench);
+void rr(t_stack **stack_a, t_stack **stack_b, t_bench *bench);
+void rra(t_stack **stack_a, t_bench *bench);
+void rrb(t_stack **stack_b, t_bench *bench);
+void rrr(t_stack **stack_a, t_stack **stack_b, t_bench *bench);
+void sa(t_stack **stack_a, t_bench *bench);
+void sb(t_stack **stack_b, t_bench *bench);
+void ss(t_stack **stack_a, t_stack **stack_b, t_bench *bench);
 
-void ra(t_stack **stack_a);
-void rb(t_stack **stack_b);
-void rr(t_stack **stack_a, t_stack **stack_b);
-void rra(t_stack **stack_a);
-void rrb(t_stack **stack_b);
-void rrr(t_stack **stack_a, t_stack **stack_b);
-void sa(t_stack **stack_a);
-void sb(t_stack **stack_b);
-void ss(t_stack **stack_a, t_stack **stack_b);
+//bench
+void bench_init(t_bench *bench);
 
 #endif

@@ -28,12 +28,13 @@ static double	count_mistakes(t_stack *node)
 	return (mistakes);
 }
 
-double	calc_disorder(t_stack *stack)
+double	calc_disorder(t_stack *stack, t_bench *b)
 {
 	double	mistakes;
 	double	total;
 	int		size;
 
+	//b = NULL;
 	mistakes = 0;
 	total = 0;
 	size = stack_size(stack);
@@ -45,5 +46,7 @@ double	calc_disorder(t_stack *stack)
 		mistakes += count_mistakes(stack);
 		stack = stack -> next;
 	}
+	b->disorder =  (mistakes / total) * 100;
+
 	return (mistakes / total);
 }

@@ -32,7 +32,7 @@ static int print_error(t_stack **stack,char **ssplit)
 	free_stack(stack);
 	return(1);
 }
-static int handel_input(char *input,t_stack **stack)
+static int handle_input(char *input,t_stack **stack)
 {
 	int num;
 	int err;
@@ -50,7 +50,7 @@ static int handel_input(char *input,t_stack **stack)
 	add_back(stack,node);
 	return(0);
 }
-static int handel_arg(char *argv,t_stack **stack,t_strategy *strategy,int *bench)
+static int handle_arg(char *argv,t_stack **stack,t_strategy *strategy, int *b, t_bench *bench)
 {
 	char **ssplit;
 	int j;
@@ -66,9 +66,9 @@ static int handel_arg(char *argv,t_stack **stack,t_strategy *strategy,int *bench
 	j = 0;
 	while(ssplit[j])
 	{
-		if(!check_flags(ssplit[j],strategy,bench))
+		if(!check_flags(ssplit[j],strategy,b, bench))
 		{
-			if(handel_input(ssplit[j],stack))
+			if(handle_input(ssplit[j],stack))
 				return(print_error(stack,ssplit));
 		}
 		j++;
@@ -83,9 +83,10 @@ int main(int argc,char **argv)
 	t_stack *stack;
 	t_stack *stack_b;
 	t_strategy strategy;
-	int bench;
+	int b;
 	double disorder;
 	t_stack *tmp;
+	t_bench bench;
 
 	if(argc <2)
 		return(0);
@@ -93,33 +94,37 @@ int main(int argc,char **argv)
 	i = 1;
 	stack = NULL;
 	strategy = ADAPTIVE;
-	bench = 0;
+	b = 0;
 	stack_b = NULL;
+	bench_init(&bench);
 	while(i<argc)
 	{
-			if(handel_arg(argv[i],&stack,&strategy,&bench))
-				return(1);
+		if(handle_arg(argv[i], &stack, &strategy, &b, &bench))
+			return(1);
 		i++;
 	}
 	if(check_duplicate(stack))
 		return(print_error(&stack,NULL));
 	_index(stack);
-	disorder = calc_disorder(stack);
+	disorder = calc_disorder(stack, &bench);
 	printf("%.2f\n",disorder);
 	if(!is_sorted(stack))
-		choose_algorithm(&stack,&stack_b,strategy);
+		choose_algorithm(&stack,&stack_b,strategy, &bench);
     tmp = stack;
     while (tmp)
     {
         printf("%d -> %d\n", tmp->index ,tmp->content);
         tmp = tmp->next;
     }
-	
-	if(bench)
+	if(b)
 	{
-			//bench function
+		printf("[bench] disorder: %.2f%%\n", bench.disorder);
+		printf("[bench] strategy: %s\n", bench.strategy);
+		bench.total_ops = bench.sa + bench.sb + bench.ss + bench.pa + bench.pb + bench.ra + bench.rb + bench.rr + bench.rra + bench.rrb + bench.rrr;
+		printf("[bench] total_ops: %d\n", bench.total_ops);
+		printf("[bench] sa: %d sb: %d ss: %d pa: %d pb: %d\n", bench.sa, bench.sb, bench.ss, bench.pa, bench.pb);
+		printf("[bench] ra: %d rb: %d rr: %d rra: %d rrb: %d rrr: %d", bench.ra, bench.rb, bench.rr, bench.rra, bench.rrb, bench.rrr);
 	}
-
 	free_stack(&stack);
 	free_stack(&stack_b);
 	return(0);

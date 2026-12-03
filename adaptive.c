@@ -12,15 +12,24 @@
 
 #include "push_swap.h"
 
-void	sort_adaptive(t_stack **a, t_stack **b)
+void	sort_adaptive(t_stack **a, t_stack **b, t_bench *bench)
 {
 	double	disorder;
 
-	disorder = calc_disorder(*a);
+	disorder = calc_disorder(*a, bench);
 	if (disorder < 0.2)
+	{
+		bench->strategy = "ADAPTIVE / O(n^2)";
 		sort_simple(a, b);
+	}
 	else if (disorder < 0.5)
+	{
+		bench->strategy = "ADAPTIVE / O(n√n)";
 		sort_medium(a, b);
+	}
 	else
+	{
+		bench->strategy = "ADAPTIVE / O(nlogn)";
 		sort_complex(a, b);
+	}
 }
