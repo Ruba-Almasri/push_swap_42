@@ -28,7 +28,7 @@ static size_t	ft_count_words(const char *s, char c)
 	return (count);
 }
 
-static	char	**ft_free(char **ssplit, size_t j)
+static char	**ft_free(char **ssplit, size_t j)
 {
 	while (j > 0)
 		free(ssplit[--j]);
@@ -46,7 +46,7 @@ static size_t	ft_word_length(const char *s, char c, size_t i)
 	return (len);
 }
 
-static	char	**ft_fill(char **ssplit, const char *s, char c)
+static char	**ft_fill(char **ssplit, const char *s, char c)
 {
 	size_t	i;
 	size_t	j;
@@ -78,7 +78,7 @@ char	**ft_split(char const *s, char c)
 
 	if (!s)
 		return (NULL);
-	ssplit =malloc((ft_count_words(s, c) + 1) * sizeof(char *));
+	ssplit = malloc((ft_count_words(s, c) + 1) * sizeof(char *));
 	if (!ssplit)
 		return (NULL);
 	return (ft_fill(ssplit, s, c));

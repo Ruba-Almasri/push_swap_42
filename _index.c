@@ -19,9 +19,9 @@ static int	calc_index(t_stack *head, int content)
 	index = 0;
 	while (head)
 	{
-		if (head -> content < content)
+		if (head->content < content)
 			index++;
-		head = head -> next;
+		head = head->next;
 	}
 	return (index);
 }
@@ -33,7 +33,7 @@ void	_index(t_stack *stack)
 	head = stack;
 	while (stack)
 	{
-		stack -> index = calc_index(head, stack -> content);
-		stack = stack -> next;
+		stack->index = calc_index(head, stack->content);
+		stack = stack->next;
 	}
 }

@@ -32,10 +32,9 @@ int	ft_atoi(char *s, int *err)
 		i++;
 	while (s[i] >= '0' && s[i] <= '9')
 	{
-		if (((sign * result) > 2147483647) 
-					|| ((sign * result) < (-2147483648)))
-			return (*err = 1, 0);
 		result = (10 * result) + (s[i] - '0');
+		if (sign * result > INT_MAX || sign * result < INT_MIN)
+			return (*err = 1, 0);
 		i++;
 	}
 	return (sign * result);

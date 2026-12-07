@@ -20,16 +20,16 @@ void	sort_adaptive(t_stack **a, t_stack **b, t_bench *bench)
 	if (disorder < 0.2)
 	{
 		bench->strategy = "ADAPTIVE / O(n^2)";
-		sort_simple(a, b);
+		sort_simple(a, b, bench);
 	}
 	else if (disorder < 0.5)
 	{
 		bench->strategy = "ADAPTIVE / O(n√n)";
-		sort_medium(a, b);
+		sort_medium(a, b, bench);
 	}
 	else
 	{
 		bench->strategy = "ADAPTIVE / O(nlogn)";
-		sort_complex(a, b);
+		sort_complex(a, b, bench);
 	}
 }

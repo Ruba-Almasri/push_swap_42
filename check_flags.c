@@ -30,40 +30,50 @@ static int	check_str(char *a, char *b)
 	return (0);
 }
 
-static int	set_strategy(char *s, t_strategy *strategy, t_bench *bench)
+int	is_flag(char *s)
 {
+	if (check_str(s, "--bench") || check_str(s, "--simple") || check_str(s,
+			"--medium") || check_str(s, "--complex") || check_str(s,
+			"--adaptive"))
+		return (1);
+	return (0);
+}
+static int	set_strategy(char *s, t_data *data)
+{
+	if (data->start_set)
+		return (0);
+	data->start_set = 1;
 	if (check_str(s, "--simple"))
 	{
-		*strategy = SIMPLE;
-		bench->strategy = "SIMPLE / O(n^2)";
+		data->strategy = SIMPLE;
+		data->bench.strategy = "SIMPLE / O(n^2)";
 		return (1);
 	}
 	if (check_str(s, "--medium"))
 	{
-		*strategy = MEDIUM;
-		bench->strategy = "MEDIUM / O(n√n)";
+		data->strategy = MEDIUM;
+		data->bench.strategy = "MEDIUM / O(n√n)";
 		return (1);
 	}
 	if (check_str(s, "--complex"))
 	{
-		*strategy = COMPLEX;
-		bench->strategy = "COMPLEX / O(nlogn)";
+		data->strategy = COMPLEX;
+		data->bench.strategy = "COMPLEX / O(nlogn)";
 		return (1);
 	}
 	if (check_str(s, "--adaptive"))
-	{
-		*strategy = ADAPTIVE;
-		return (1);
-	}
+		return (data->strategy = ADAPTIVE, 1);
 	return (0);
 }
 
-int	check_flags(char *s, t_strategy *strategy, int *b, t_bench *bench)
+int	check_flags(char *s, t_data *data)
 {
 	if (check_str(s, "--bench"))
 	{
-		*b = 1;
+		if (data->is_bench)
+			return (0);
+		data->is_bench = 1;
 		return (1);
 	}
-	return (set_strategy(s, strategy, bench));
+	return (set_strategy(s, data));
 }

@@ -1,14 +1,15 @@
 #include "push_swap.h"
 
-void pb(t_stack **stack_a, t_stack **stack_b, t_bench *bench)
+void	pb(t_stack **stack_a, t_stack **stack_b, t_bench *bench)
 {
-    t_stack *temp;
+	t_stack *temp;
 
-    if (*stack_a == NULL)
-        return;
-    temp = *stack_a;
-    *stack_a = (*stack_a)->next;
-    temp->next = *stack_b;
-    *stack_b = temp;
-    bench->pb += 1;
+	if (*stack_a == NULL)
+		return ;
+	temp = *stack_a;
+	*stack_a = (*stack_a)->next;
+	temp->next = *stack_b;
+	*stack_b = temp;
+	bench->pb += 1;
+	write(1, "pb\n", 3);
 }

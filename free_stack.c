@@ -20,8 +20,8 @@ void	free_stack(t_stack **stack)
 		return ;
 	while (*stack)
 	{
-		temp = (*stack) -> next;
-		free (*stack);
+		temp = (*stack)->next;
+		free(*stack);
 		*stack = temp;
 	}
 }

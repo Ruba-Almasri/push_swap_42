@@ -8,7 +8,7 @@ SRCS = add_back.c check_duplicate.c free_stack.c ft_atoi.c ft_split.c \
 ft_substr.c is_digit.c main.c new_node.c stack_size.c\
 check_flags.c _index.c is_sorted.c choose_algorithm.c disorder.c adaptive.c\
 sort_simple.c sort_medium.c sort_complex.c \
-rrr.c sa.c sb.c ss.c rb.c ra.c rr.c rra.c rrb.c bench_init.c\
+pa.c pb.c rrr.c sa.c sb.c ss.c rb.c ra.c rr.c rra.c rrb.c bench_init.c data_init.c print_bench.c\
 
 
 OBJS = $(SRCS:.c=.o)

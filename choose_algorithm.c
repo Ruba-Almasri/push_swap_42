@@ -12,16 +12,17 @@
 
 #include "push_swap.h"
 
-void	choose_algorithm(t_stack **a, t_stack **b, t_strategy strategy, t_bench *bench)
+void	choose_algorithm(t_stack **a, t_stack **b, t_strategy strategy,
+		t_bench *bench)
 {
 	if (!a || !b || is_sorted(*a))
 		return ;
 	if (strategy == SIMPLE)
-		sort_simple(a, b);
+		sort_simple(a, b, bench);
 	else if (strategy == MEDIUM)
-		sort_medium(a, b);
+		sort_medium(a, b, bench);
 	else if (strategy == COMPLEX)
-		sort_complex(a, b);
+		sort_complex(a, b, bench);
 	else
 		sort_adaptive(a, b, bench);
 }

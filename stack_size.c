@@ -14,13 +14,13 @@
 
 int	stack_size(t_stack *stack)
 {
-	int size;
+	int	size;
 
 	size = 0;
-	while(stack)
+	while (stack)
 	{
 		size++;
-		stack=stack->next;
+		stack = stack->next;
 	}
-	return(size);
+	return (size);
 }

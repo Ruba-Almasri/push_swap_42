@@ -24,9 +24,9 @@ void	add_back(t_stack **stack, t_stack *node)
 		return ;
 	}
 	temp = *stack;
-	while (temp -> next)
+	while (temp->next)
 	{
-		temp = temp -> next;
+		temp = temp->next;
 	}
-	temp -> next = node;
+	temp->next = node;
 }

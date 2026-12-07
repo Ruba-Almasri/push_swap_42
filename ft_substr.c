@@ -20,8 +20,8 @@ void	*ft_memcpy(void *dest, const void *src, size_t n)
 
 	if (!dest && !src)
 		return (NULL);
-	s = (const unsigned char *) src;
-	d = (unsigned char *) dest;
+	s = (const unsigned char *)src;
+	d = (unsigned char *)dest;
 	i = 0;
 	while (i < n)
 	{
@@ -54,7 +54,7 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 		len = 0;
 	else if (len > ssize - start)
 		len = ssize - start;
-	sub = (char *)malloc (len + 1);
+	sub = (char *)malloc(len + 1);
 	if (!sub)
 		return (NULL);
 	ft_memcpy(sub, s + start, len);

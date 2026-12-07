@@ -18,14 +18,14 @@ int	check_duplicate(t_stack *stack)
 
 	while (stack)
 	{
-		test = stack -> next;
+		test = stack->next;
 		while (test)
 		{
-			if (test -> content == stack -> content)
+			if (test->content == stack->content)
 				return (1);
-			test = test -> next;
+			test = test->next;
 		}
-		stack = stack -> next;
+		stack = stack->next;
 	}
 	return (0);
 }

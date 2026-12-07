@@ -18,12 +18,12 @@ static double	count_mistakes(t_stack *node)
 	double	mistakes;
 
 	mistakes = 0;
-	cmp = node -> next;
+	cmp = node->next;
 	while (cmp)
 	{
-		if (node -> content > cmp -> content)
+		if (node->content > cmp->content)
 			mistakes++;
-		cmp = cmp -> next;
+		cmp = cmp->next;
 	}
 	return (mistakes);
 }
@@ -34,7 +34,6 @@ double	calc_disorder(t_stack *stack, t_bench *b)
 	double	total;
 	int		size;
 
-	//b = NULL;
 	mistakes = 0;
 	total = 0;
 	size = stack_size(stack);
@@ -44,9 +43,8 @@ double	calc_disorder(t_stack *stack, t_bench *b)
 	while (stack)
 	{
 		mistakes += count_mistakes(stack);
-		stack = stack -> next;
+		stack = stack->next;
 	}
-	b->disorder =  (mistakes / total) * 100;
-
+	b->disorder = (mistakes / total) * 100;
 	return (mistakes / total);
 }
