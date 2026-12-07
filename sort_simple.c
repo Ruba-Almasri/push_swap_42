@@ -26,7 +26,7 @@ static void	sort_three(t_stack **a, t_bench *bench)
 	int	mid;
 	int	bot;
 
-	if (!a || !*a || !(*a)->next || !(*a)->next || is_sorted(*a))
+	if (!a || !*a || !(*a)->next->next || !(*a)->next || is_sorted(*a))
 		return ;
 	top = (*a)->index;
 	mid = (*a)->next->index;
@@ -84,7 +84,7 @@ void	sort_simple(t_stack **a, t_stack **b, t_bench *bench)
 			sa(a, bench);
 		return ;
 	}
-	if (stack_size(*a) > 3 && !is_sorted(*a))
+	while(stack_size(*a) > 3)
 	{
 		position = min_pos(*a);
 		min_to_top(a, bench, position, stack_size(*a));
