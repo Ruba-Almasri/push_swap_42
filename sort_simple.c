@@ -1,4 +1,5 @@
 #include "push_swap.h"
+
 static int min_pos(t_stack *stack)
 {
 	int min_index;

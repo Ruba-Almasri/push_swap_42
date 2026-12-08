@@ -4,7 +4,7 @@ void	bench_init(t_bench *bench)
 {
 	bench->disorder = 0.00;
 	bench->total_ops = 0;
-	bench->strategy = "";
+	bench->strategy = "ADAPTIVE / O(n^2)";
 	bench->sa = 0;
 	bench->sb = 0;
 	bench->ss = 0;
