@@ -1,98 +1,92 @@
 #include "push_swap.h"
 
-static int min_pos(t_stack *stack)
+static int	find_min_position(t_stack *stack, int size)
 {
-	int min_index;
-	int min_pos;
-	int position;
+	int	min_idx;
+	int	min_pos;
+	int	i;
 
-	min_index = stack -> index;
+	min_idx = stack->index;
 	min_pos = 0;
-	position = 0;
-	while(stack)
+	i = 0;
+	while (i < size && stack)
 	{
-		if(stack -> index < min_index)
+		if (stack->index < min_idx)
 		{
-			min_index=stack->index;
-			min_pos = position;
+			min_idx = stack->index;
+			min_pos = i;
 		}
-		stack = stack -> next;
-		position++;
+		stack = stack->next;
+		i++;
 	}
 	return (min_pos);
 }
-static void	sort_three(t_stack **a, t_bench *bench)
-{
-	int	top;
-	int	mid;
-	int	bot;
 
-	if (!a || !*a || !(*a)->next->next || !(*a)->next || is_sorted(*a))
-		return ;
-	top = (*a)->index;
-	mid = (*a)->next->index;
-	bot = (*a)->next->next->index;
-	if (top > mid && mid < bot && top < bot)
-		sa(a, bench);
-	else if (top > mid && mid > bot)
-	{
-		sa(a, bench);
-		rra(a, bench);
-	}
-	else if (top > mid && mid < bot && top > bot)
-		ra(a, bench);
-	else if (top < mid && mid > bot && top < bot)
-	{
-		sa(a, bench);
-		ra(a, bench);
-	}
-	else if (top < mid && mid > bot && top > bot)
-		rra(a, bench);
-}
-
-static void	min_to_top(t_stack **a, t_bench *bench, int position, int size)
+static void	move_to_top_a(t_stack **a, int pos, int size, t_bench *bench)
 {
-	if (position <= size / 2)
+	if (pos <= size / 2)
 	{
-		while (position > 0)
-		{
+		while (pos-- > 0)
 			ra(a, bench);
-			position--;
-		}
 	}
 	else
 	{
-		position = size - position;
-		while (position > 0)
-		{
+		while (pos++ < size)
 			rra(a, bench);
-			position--;
-		}
 	}
+}
+
+static void	sort_three(t_stack **a, t_bench *bench)
+{
+	int	x;
+	int	y;
+	int	z;
+
+	if (is_sorted(*a) || stack_size(*a) < 2)
+		return ;
+	if (stack_size(*a) == 2)
+		return (sa(a, bench));
+	x = (*a)->index;
+	y = (*a)->next->index;
+	z = (*a)->next->next->index;
+	if (x > y && y < z && x < z)
+		sa(a, bench);
+	else if (x > y && y > z && (sa(a, bench), 1))
+		rra(a, bench);
+	else if (x > y && y < z && x > z)
+		ra(a, bench);
+	else if (x < y && y > z && x < z && (sa(a, bench), 1))
+		ra(a, bench);
+	else if (x < y && y > z && x > z)
+		rra(a, bench);
+}
+
+static void	selection_sort(t_stack **a, t_stack **b, int size, t_bench *bench)
+{
+	while (size > 3 && !is_sorted(*a))
+	{
+		move_to_top_a(a, find_min_position(*a, size), size, bench);
+		if (is_sorted(*a))
+			break ;
+		pb(a, b, bench);
+		size--;
+	}
+	sort_three(a, bench);
+	while (*b)
+		pa(a, b, bench);
 }
 
 void	sort_simple(t_stack **a, t_stack **b, t_bench *bench)
 {
-	int size;
-	int position;
+	int	size;
 
-	if (!a || !b || is_sorted(*a))
+	if (!a || !*a || is_sorted(*a))
 		return ;
 	size = stack_size(*a);
 	if (size == 2)
 	{
-		if ((*a)->index > (*a)->next->index)
-			sa(a, bench);
+		sa(a, bench);
 		return ;
 	}
-	while(stack_size(*a) > 3)
-	{
-		position = min_pos(*a);
-		min_to_top(a, bench, position, stack_size(*a));
-		pb(a, b, bench);
-	}
-	if (!is_sorted(*a))
-		sort_three(a, bench);
-	while (*b)
-		pa(a, b, bench);
+	selection_sort(a, b, size, bench);
 }
