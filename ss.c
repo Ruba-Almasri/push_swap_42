@@ -1,9 +1,23 @@
 #include "push_swap.h"
 
+static void	swap(t_stack **stack_a)
+{
+	t_stack	*first;
+	t_stack	*second;
+
+	if (*stack_a == NULL || (*stack_a)->next == NULL)
+		return ;
+	first = *stack_a;
+	second = first->next;
+	first->next = second->next;
+	second->next = first;
+	*stack_a = second;
+}
+
 void	ss(t_stack **stack_a, t_stack **stack_b, t_bench *bench)
 {
-	sa(stack_a, bench);
-	sb(stack_b, bench);
+	swap(stack_a);
+	swap(stack_b);
 	bench->ss += 1;
 	write(1, "ss\n", 3);
 }

@@ -9,6 +9,7 @@ ft_substr.c is_digit.c main.c new_node.c stack_size.c\
 check_flags.c _index.c is_sorted.c choose_algorithm.c disorder.c adaptive.c\
 sort_simple.c sort_medium.c sort_complex.c \
 pa.c pb.c rrr.c sa.c sb.c ss.c rb.c ra.c rr.c rra.c rrb.c bench_init.c data_init.c print_bench.c\
+chunk_size.c medium_helper.c
 
 
 OBJS = $(SRCS:.c=.o)

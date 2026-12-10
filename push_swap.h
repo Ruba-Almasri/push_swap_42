@@ -113,4 +113,13 @@ void				ss(t_stack **stack_a, t_stack **stack_b, t_bench *bench);
 void				bench_init(t_bench *bench);
 void				data_init(t_data *data);
 void				print_bench(t_bench *bench);
+
+//chunk size
+int					get_chunk_size(int n);
+//medium helper function
+int					find_in_chunk(t_stack *a, int min, int max);
+int					get_position(t_stack *stack, t_stack *node);
+t_stack				*find_max(t_stack *b);
+void				move_to_top_a(t_stack **a, int pos, t_bench *bench);
+void				move_to_top_b(t_stack **b, int pos, t_bench *bench);
 #endif

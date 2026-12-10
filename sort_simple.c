@@ -34,20 +34,6 @@ static int	find_min_position(t_stack *stack, int size)
 	return (min_pos);
 }
 
-static void	move_to_top_a(t_stack **a, int pos, int size, t_bench *bench)
-{
-	if (pos <= size / 2)
-	{
-		while (pos-- > 0)
-			ra(a, bench);
-	}
-	else
-	{
-		while (pos++ < size)
-			rra(a, bench);
-	}
-}
-
 static void	sort_three(t_stack **a, t_bench *bench)
 {
 	int	x;
@@ -77,7 +63,7 @@ static void	selection_sort(t_stack **a, t_stack **b, int size, t_bench *bench)
 {
 	while (size > 3 && !is_sorted(*a))
 	{
-		move_to_top_a(a, find_min_position(*a, size), size, bench);
+		move_to_top_a(a, find_min_position(*a, size), bench);
 		if (is_sorted(*a))
 			break ;
 		pb(a, b, bench);

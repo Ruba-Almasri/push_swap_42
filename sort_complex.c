@@ -1,5 +1,5 @@
 #include "push_swap.h"
-
+/*
 static void divide(t_stack **a, int size, int start, int mid)
 {
 	if (size > 2)
@@ -51,4 +51,9 @@ void sort_complex(t_stack **a,t_stack **b)
 	divide(b, size, ((*b)->index), ((*b)->index + (size / 2)));
 
 	write(1,"complex\n",8);
+}*/
+void sort_complex(t_stack **a,t_stack **b,t_bench *bench)
+{
+	if (!a || !b || !bench)
+	return ;
 }
