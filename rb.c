@@ -2,8 +2,8 @@
 
 void	rb(t_stack **stack_b, t_bench *bench)
 {
-	t_stack *last;
-	t_stack *first;
+	t_stack	*last;
+	t_stack	*first;
 
 	if (*stack_b == NULL || (*stack_b)->next == NULL)
 		return ;

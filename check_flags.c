@@ -38,6 +38,7 @@ int	is_flag(char *s)
 		return (1);
 	return (0);
 }
+
 static int	set_strategy(char *s, t_data *data)
 {
 	if (data->start_set)

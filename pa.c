@@ -2,7 +2,7 @@
 
 void	pa(t_stack **stack_a, t_stack **stack_b, t_bench *bench)
 {
-	t_stack *temp;
+	t_stack	*temp;
 
 	if (*stack_b == NULL)
 		return ;
