@@ -16,6 +16,7 @@
 # include <limits.h>
 # include <stdlib.h>
 # include <unistd.h>
+# include <stdio.h>
 
 typedef struct s_stack
 {
@@ -94,7 +95,7 @@ double				calc_disorder(t_stack *stack, t_bench *bench);
 void				sort_adaptive(t_stack **a, t_stack **b, t_bench *bench);
 void				sort_simple(t_stack **a, t_stack **b, t_bench *bench);
 void				sort_medium(t_stack **a, t_stack **b, t_bench *bench);
-void				sort_complex(t_stack **a, t_stack **b, t_bench *bench);
+void				sort_complex(t_stack **a, t_bench *bench);
 
 // operations
 void				pa(t_stack **stack_a, t_stack **stack_b, t_bench *bench);
