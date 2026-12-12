@@ -16,5 +16,5 @@ void	rrb(t_stack **stack_b, t_bench *bench)
 	*stack_b = last;
 	before_last->next = NULL;
 	bench->rrb += 1;
-	write(1, "rra\n", 4);
+	write(1, "rrb\n", 4);
 }
