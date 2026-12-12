@@ -1,59 +1,67 @@
 #include "push_swap.h"
-/*
-static void divide(t_stack **a, int size, int start, int mid)
+
+static void set_pointer(t_stack *a, t_stack *t, int num)
 {
-	if (size > 2)
+	int i;
+
+	i = 0;
+	*t = *a;
+	while (i < num)
 	{
-		size /= 2;
-		//keep splitting recursively
-		divide(a, size);
+		*t = *t->next;
+		i++;
 	}
 }
 
-static void merge(t_stack **a, t_stack **b)
+static void merge(t_stack **a_head, int start, int mid, int end, t_bench *bench)
 {
+	t_stack *a;
+	t_stack *b;
+	t_stack *b_head;
 	t_stack *tmp;
 
-	//switch a and b if a is greater
-	if ((*a)->content < (*b)->content)
+	set_pointer(*a_head, a, start);
+	set_pointer(*a_head, b, mid);
+	b_head = b;
+	while (a != b_head)
 	{
-		tmp = *a;
-		*a = *b;
-		*b = tmp;
+		while (b)
+		{
+			if ((a)->content > b->content)
+			{
+				tmp = b_head;
+				while (tmp->next != b)
+					tmp = tmp->next;
+				pa(*a, b, bench);
+				tmp->next = b;
+			}
+			b = b->next;
+		}
+		a = (a)->next;
 	}
-	//merge into 1 stack
 }
 
-void sort_complex(t_stack **a,t_stack **b)
+static void divide(t_stack **a, int start, int end, t_bench *bench)
 {
-	t_stack *tmp;
-	int size;
 	int mid;
 
-	if(!*b || !*a )
+	if (start > end)
+		return ;
+	mid = ((end - start) / 2) + 1;
+	divide(a, start, mid, bench);
+	divide(a, mid, end, bench);
+	merge(a, start, mid, end, bench);
+}
+
+void sort_complex(t_stack **a, t_bench *bench)
+{
+	int start;
+	int end;
+
+	if(!*a)
 		return ;
 	//merge sort
 	//split in half
-	size = 0;
-	start = 0;
-	mid = 0;
-	while ((*a)->next)
-		size++;
-	size /= 2;
-	*b = *a;
-	while (size--)
-		*b = (*b)->next;
-	tmp = *b;
-	*b = (*b)->next;
-	tmp->next = NULL;
-
-	divide(a, size, ((*a)->index), ((*a)->index + (size / 2)));
-	divide(b, size, ((*b)->index), ((*b)->index + (size / 2)));
-
-	write(1,"complex\n",8);
-}*/
-void sort_complex(t_stack **a,t_stack **b,t_bench *bench)
-{
-	if (!a || !b || !bench)
-	return ;
+	start = ((*a)->index);
+	end = (stack_size(*a));
 }
