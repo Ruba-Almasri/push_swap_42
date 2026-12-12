@@ -1,4 +1,4 @@
-*This roject has been created as part of the 42 curriculum by rawabdal, rualmasr.*
+*This project has been created as part of the 42 curriculum by rawabdal, rualmasr.*
 
 # Push_swap
 
