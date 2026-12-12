@@ -1,85 +1,75 @@
 #include "push_swap.h"
 
-static void set_pointer(t_stack *a, t_stack *t, int num)
+static int	run_len(int n, int w, int j)
 {
-	int i;
+	if (j * w >= n)
+		return (0);
+	if ((j + 1) * w <= n)
+		return (w);
+	return (n - j * w);
+}
 
-	i = 0;
-	*t = *a;
-	while (i < num)
+static void	take(t_merge *m, int from_a, int to_a)
+{
+	if (from_a && to_a)
+		ra(m->a, m->bench);
+	else if (!from_a && !to_a)
+		rb(m->b, m->bench);
+	else if (to_a)
 	{
-		*t = *t->next;
-		i++;
+		pa(m->a, m->b, m->bench);
+		ra(m->a, m->bench);
+	}
+	else
+	{
+		pb(m->a, m->b, m->bench);
+		rb(m->b, m->bench);
 	}
 }
 
-static void merge(t_stack **a_head, int start, int mid, t_bench *bench)
+static void	merge(t_merge *m, int la, int lb, int to_a)
 {
-	t_stack *a;
-	t_stack *b;
-	t_stack *b_head;
-	t_stack *tmp;
-
-	a = *a_head;
-	b = *a_head;
-	set_pointer(*a_head, a, start);
-	set_pointer(*a_head, b, mid);
-	b_head = b;
-	while (a != b_head)
+	while (la > 0 || lb > 0)
 	{
-		while (b)
+		if (lb == 0 || (la > 0 && (*m->a)->content < (*m->b)->content))
 		{
-			if ((a)->content > b->content)
-			{
-				tmp = a;
-				while (tmp->next != b)
-					tmp = tmp->next;
-				pa(&a, &b, bench);
-				tmp->next = b;
-			}
+			take(m, 1, to_a);
+			la--;
 		}
-		a = (a)->next;
+		else
+		{
+			take(m, 0, to_a);
+			lb--;
+		}
 	}
 }
 
-static void divide(t_stack **a, int start, int size, t_bench *bench)
+void	sort_complex(t_stack **a, t_stack **b, t_bench *bench)
 {
-	int mid;
+	t_merge	m;
+	int		n;
+	int		w;
+	int		k;
 
-	if (start >= size)
+	n = stack_size(*a);
+	if (n < 2)
 		return ;
-	mid = ((size - start) / 2) + start;
-	printf("firststart: %d mid: %d size: %d\n", start, mid, size);
-	divide(a, start, mid, bench);
-	printf("start: %d mid: %d size: %d\n", start, mid, size);
-	divide(a, mid + 1, size, bench);
-	printf("mid: %d size: %d start: %d\n", mid, size, start);
-	merge(a, start, mid + 1, bench);
+	m.a = a;
+	m.b = b;
+	m.bench = bench;
+	k = 0;
+	while (k++ < n / 2)
+		pb(a, b, bench);
+	w = 1;
+	while (w < n)
+	{
+		k = 0;
+		while (2 * k * w < n)
+		{
+			merge(&m, run_len(n, w, 2 * k), run_len(n, w, 2 * k + 1),
+				k % 2 == 0);
+			k++;
+		}
+		w *= 2;
+	}
 }
-
-void sort_complex(t_stack **a, t_bench *bench)
-{
-	int start;
-	int size;
-
-	if(!*a)
-		return ;
-	//merge sort
-	//split in half
-	start = ((*a)->index);
-	size = (stack_size(*a) - 1);
-
-	divide(a, start, size, bench);
-
-	write(1,"complex\n",8);
-}
-/*
-void sort_complex(t_stack **a, t_bench *bench)
-{
-	t_stack *tmp = *a;
-	bench->pa += 0;
-
-	tmp = tmp->next;
-	write(1,"complex\n",8);
-}
-	*/

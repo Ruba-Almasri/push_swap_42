@@ -30,6 +30,6 @@ void	sort_adaptive(t_stack **a, t_stack **b, t_bench *bench)
 	else
 	{
 		bench->strategy = "ADAPTIVE / O(nlogn)";
-		sort_complex(a, bench);
+		sort_complex(a, b, bench);
 	}
 }

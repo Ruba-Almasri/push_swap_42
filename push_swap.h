@@ -51,6 +51,13 @@ typedef struct bench
 	int				rrr;
 }					t_bench;
 
+typedef struct s_merge
+{
+	t_stack			**a;
+	t_stack			**b;
+	t_bench			*bench;
+}					t_merge;
+
 typedef struct s_data
 {
 	t_stack			*a;
@@ -95,7 +102,7 @@ double				calc_disorder(t_stack *stack, t_bench *bench);
 void				sort_adaptive(t_stack **a, t_stack **b, t_bench *bench);
 void				sort_simple(t_stack **a, t_stack **b, t_bench *bench);
 void				sort_medium(t_stack **a, t_stack **b, t_bench *bench);
-void				sort_complex(t_stack **a, t_bench *bench);
+void				sort_complex(t_stack **a, t_stack **b, t_bench *bench);
 
 // operations
 void				pa(t_stack **stack_a, t_stack **stack_b, t_bench *bench);

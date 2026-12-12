@@ -22,7 +22,7 @@ void	choose_algorithm(t_stack **a, t_stack **b, t_strategy strategy,
 	else if (strategy == MEDIUM)
 		sort_medium(a, b, bench);
 	else if (strategy == COMPLEX)
-		sort_complex(a, bench);
+		sort_complex(a, b, bench);
 	else
 		sort_adaptive(a, b, bench);
 }
