@@ -1,124 +1,76 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   sort_simple.c                                      :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: rualmasr <marvin@42.fr>                    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/10 21:31:00 by rualmasr          #+#    #+#             */
-/*   Updated: 2026/12/11 12:00:00 by rualmasr         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "push_swap.h"
 
-static int	a_dist(t_stack *a, t_stack *p)
+static void	sort_three_in_a(t_stack **a, t_bench *bench)
 {
-	int				i;
-	int				pos;
-	int				idx;
-	unsigned int	best;
+	int	first;
+	int	second;
+	int	third;
 
-	idx = -1;
-	if (p)
-		idx = p->index;
-	i = 0;
-	pos = 0;
-	best = UINT_MAX;
-	while (a)
+	if (stack_size(*a) < 2 || is_sorted(*a))
+		return ;
+	if (stack_size(*a) == 2)
 	{
-		if ((unsigned int)(a->index - idx) < best)
-		{
-			best = (unsigned int)(a->index - idx);
-			pos = i;
-		}
-		a = a->next;
-		i++;
+		sa(a, bench);
+		return ;
 	}
-	if (pos > i / 2)
-		pos -= i;
-	return (pos);
+	first = (*a)->index;
+	second = (*a)->next->index;
+	third = (*a)->next->next->index;
+	if (first > second && first > third)
+		ra(a, bench);
+	else if (second > first && second > third)
+		rra(a, bench);
+	if (!is_sorted(*a))
+		sa(a, bench);
 }
 
-static int	cost(int ca, int pb, int nb)
-{
-	int	hi;
-	int	lo;
-
-	if (pb > nb / 2)
-		pb -= nb;
-	hi = 0;
-	lo = 0;
-	if (ca > hi)
-		hi = ca;
-	if (pb > hi)
-		hi = pb;
-	if (ca < lo)
-		lo = ca;
-	if (pb < lo)
-		lo = pb;
-	return (hi - lo);
-}
-
-static int	best_index(t_stack *a, t_stack *b)
+static int	get_cheapest_index_in_b(t_stack *a, t_stack *b)
 {
 	int	i;
-	int	bi;
-	int	best;
-	int	c;
-	int	nb;
+	int	best_idx;
+	int	min_cost;
+	int	cost;
 
-	nb = stack_size(b);
 	i = 0;
-	bi = 0;
-	best = INT_MAX;
+	best_idx = 0;
+	min_cost = INT_MAX;
 	while (b)
 	{
-		c = cost(a_dist(a, b), i, nb);
-		if (c < best)
+		cost = count_rotations_to_top(find_target_pos_in_a(a, b->index),
+				stack_size(a)) + count_rotations_to_top(i, stack_size(b));
+		if (cost < min_cost)
 		{
-			best = c;
-			bi = i;
+			min_cost = cost;
+			best_idx = i;
 		}
 		b = b->next;
 		i++;
 	}
-	return (bi);
+	return (best_idx);
 }
 
-static void	do_move(t_stack **a, t_stack **b, int bi, t_bench *bench)
+static void	bring_smallest_to_top_a(t_stack **a, t_bench *bench)
 {
-	t_stack	*p;
-	int		ca;
-	int		cb;
+	int	min_pos;
+	int	size;
 
-	p = *b;
-	cb = bi;
-	if (cb > stack_size(*b) / 2)
-		cb -= stack_size(*b);
-	while (bi-- > 0)
-		p = p->next;
-	ca = a_dist(*a, p);
-	while (ca > 0 && cb > 0 && ca-- && cb--)
-		rr(a, b, bench);
-	while (ca < 0 && cb < 0 && ca++ && cb++)
-		rrr(a, b, bench);
-	while (ca > 0 && ca--)
-		ra(a, bench);
-	while (ca < 0 && ca++)
-		rra(a, bench);
-	while (cb > 0 && cb--)
-		rb(b, bench);
-	while (cb < 0 && cb++)
-		rrb(b, bench);
-	pa(a, b, bench);
+	min_pos = find_smallest_pos(*a);
+	size = stack_size(*a);
+	if (min_pos <= size / 2)
+	{
+		while (min_pos-- > 0)
+			ra(a, bench);
+	}
+	else
+	{
+		while (min_pos++ < size)
+			rra(a, bench);
+	}
 }
 
 void	sort_simple(t_stack **a, t_stack **b, t_bench *bench)
 {
 	int	n;
-	int	x;
-	int	y;
 
 	if (!a || !*a || is_sorted(*a))
 		return ;
@@ -126,17 +78,8 @@ void	sort_simple(t_stack **a, t_stack **b, t_bench *bench)
 	while (n-- > 3 && !is_sorted(*a))
 		pb(a, b, bench);
 	if (stack_size(*a) == 3 && !is_sorted(*a))
-	{
-		x = (*a)->index;
-		y = (*a)->next->index;
-		if (x > y && x > (*a)->next->next->index)
-			ra(a, bench);
-		else if (y > x && y > (*a)->next->next->index)
-			rra(a, bench);
-		if (!is_sorted(*a))
-			sa(a, bench);
-	}
+		sort_three_in_a(a, bench);
 	while (*b)
-		do_move(a, b, best_index(*a, *b), bench);
-	do_move(a, b, 0, bench);
+		move_cheapest_node_to_a(a, b, get_cheapest_index_in_b(*a, *b), bench);
+	bring_smallest_to_top_a(a, bench);
 }
