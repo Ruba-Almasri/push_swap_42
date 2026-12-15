@@ -119,4 +119,5 @@ void				move_cheapest_node_to_a(t_stack **a, t_stack **b,
 
 void				move_top_a(t_stack **a, int pos, t_bench *bench);
 void				push_back_max(t_stack **a, t_stack **b, t_bench *bench);
+
 #endif
