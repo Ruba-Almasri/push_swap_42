@@ -52,6 +52,11 @@ void	sort_complex(t_stack **a, t_stack **b, t_bench *bench)
 	int		k;
 
 	n = stack_size(*a);
+	if (n < 6)
+	{
+		sort_simple(a, b, bench);
+		return ;
+	}
 	if (n < 2)
 		return ;
 	m.a = a;
