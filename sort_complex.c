@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   sort_complex.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rawabdal <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/15 17:41:46 by rawabdal          #+#    #+#             */
+/*   Updated: 2026/12/15 17:48:01 by rawabdal         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 static int	run_len(int n, int w, int j)
@@ -44,6 +56,21 @@ static void	merge(t_merge *m, int la, int lb, int to_a)
 	}
 }
 
+static int	check(t_stack *a, t_stack *b, t_bench *bench)
+{
+	int		n;
+
+	n = stack_size(a);
+	if (n < 6)
+	{
+		sort_simple(&a, &b, bench);
+		return (0);
+	}
+	if (n < 2)
+		return (0);
+	return (n);
+}
+
 void	sort_complex(t_stack **a, t_stack **b, t_bench *bench)
 {
 	t_merge	m;
@@ -51,14 +78,7 @@ void	sort_complex(t_stack **a, t_stack **b, t_bench *bench)
 	int		w;
 	int		k;
 
-	n = stack_size(*a);
-	if (n < 6)
-	{
-		sort_simple(a, b, bench);
-		return ;
-	}
-	if (n < 2)
-		return ;
+	n = check(*a, *b, bench);
 	m.a = a;
 	m.b = b;
 	m.bench = bench;
