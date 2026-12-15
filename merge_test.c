@@ -29,7 +29,3 @@ void merge(t_stack **a_head, int start, int mid, t_bench *bench)
 		a = (a)->next;
 	}
 }
-
-int main(){
-    
-}
