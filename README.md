@@ -98,6 +98,6 @@ This produces a normalized ratio in $[0.0, 1.0]$ (formatted as a percentage in `
 * [Merge Sort — GeeksforGeeks](https://www.geeksforgeeks.org/dsa/merge-sort/)
 * [Understanding Time Complexity — GeeksforGeeks](https://www.geeksforgeeks.org/dsa/understanding-time-complexity-simple-examples/)
 
-### Use of AI
+### AI Usage
 
 * AI tools were used for clarifying concepts and helping with simple tasks during the project, such as explaining sorting concepts and time complexity, and assisting with basic formatting and wording in this `README.md`. All code and core logic were written, integrated, and tested locally by the team.
