@@ -1,85 +1,103 @@
-*This project has been created as part of the 42 curriculum by rawabdal, rualmasr.*
+*This project has been created as part of the 42 curriculum by rualmasr, rawabdal.*
 
-# Push_swap
+# push_swap
 
 ## Description
 
-Push_swap is a project focused toward sorting a list of numbers using only 2 stacks and a limited set of operations. The program calculates the numbers' disorder (how close to being sorted the list is), and chooses an algorithm based on it, and has the option to select a specific algorithm, including simple, medium, and complex. The bench option also prints all operations and algorithm used.
+`push_swap` is an algorithmic sorting project in C from the 42 curriculum that sorts a stack of integers using two stacks (`a` and `b`) and a restricted set of stack operations while minimizing the total number of moves.
+
+The program parses and validates integer inputs (rejecting non-integers, out-of-range `int` values, duplicates, and malformed or conflicting flags), assigns normalized rank indices (`0` to `n - 1`), computes an initial disorder metric, and executes a chosen or adaptive sorting strategy. It supports strategy flags (`--simple`, `--medium`, `--complex`, `--adaptive`) as well as a `--bench` mode that outputs disorder percentage, selected strategy, total operation count, and individual operation frequencies to `stderr`.
 
 ## Instructions
 
-1. Prerequisites
+### Compilation
 
-To compile and run this project, you will need:
-- A C compiler (cc, gcc, or clang)
-- make
+Compile the project from the root of the repository using `make`:
 
-2. Compilation
-
-Clone the repository and navigate to the project directory:
-```bash
-git clone https://github.com/Ruba-Almasri/push_swap_42
-cd push_swap
-```
-
-Run make to compile the push_swap executable:
 ```bash
 make
 ```
 
-3. Execution
+Available `Makefile` rules:
 
-Run the program by passing a list of unique integers as arguments (either as separate arguments or inside a single string):
-```bash
-./push_swap 2 1 3 6 5 8
-```
+* `make` / `make all` — Compile the `push_swap` executable.
+* `make clean` — Remove object files (`.o`).
+* `make fclean` — Remove object files and the `push_swap` binary.
+* `make re` — Rebuild the project from scratch.
 
-Or:
-```bash
-./push_swap "2 1 3 6 5 8"
-```
+### Execution
 
-The program will output the shortest sequence of stack operations needed to sort the numbers in ascending order.
-
-4. Options
-
-You can select the specific sorting algorithm and you can select "bench" to print all operations and algorithm used:
+Run `push_swap` with a list of integers passed as separate arguments or within a single quoted string:
 
 ```bash
-./push_swap --bench --simple 1 4 3 7 2
+./push_swap 4 67 3 87 23
+./push_swap "4 67 3 87 23"
 ```
 
-• --bench prints number of operations used + sorting algorithm selected.
+Optional flags (placed before the integer list):
 
-• --simple defaults to insertion sort (greedy) O(n^2)
+* `--simple` — Run the **Greedy Insertion Sort** (`SIMPLE`) algorithm ($O(n^2)$).
+* `--medium` — Run the **Chunk / Bucket Sort** (`MEDIUM`) algorithm ($O(n\sqrt{n})$).
+* `--complex` — Run the **Bottom-Up Merge Sort** (`COMPLEX`) algorithm ($O(n \log n)$).
+* `--adaptive` — Automatically select the sorting algorithm based on input disorder (`ADAPTIVE`, default).
+* `--bench` — Output benchmark metrics (`disorder`, `strategy`, `total_ops`, and per-operation counts) to `stderr`.
 
-• --medium defaults to chunk-based sorting O(n√n)
+Example with flags and `checker_linux`:
 
-• --complex defaults to merge sort O(nlog(n))
+```bash
+ARG="4 67 3 87 23"; ./push_swap --adaptive --bench $ARG | ./checker_linux $ARG
+```
+
+If an error occurs (invalid characters, integer overflow, duplicate numbers, empty strings, or invalid/repeated flags), `push_swap` writes `Error\n` to `stderr` and exits with status `1`.
+
+## Algorithms & Justification
+
+### Indexing & Disorder Calculation
+
+Before executing any sorting routine, each element in stack `a` is assigned a normalized rank index from `0` (smallest) to `n - 1` (largest) via `_index()`. Working with normalized indices simplifies range partitioning and target positioning regardless of negative values or large integer gaps.
+
+Next, `calc_disorder()` quantifies how unsorted stack `a` is by counting every inverted pair $(i, j)$ where $i < j$ and $\text{stack}[i] > \text{stack}[j]$, then dividing by the maximum number of possible pairs $\frac{n(n-1)}{2}$:
+
+$$
+\text{disorder} = \frac{\text{mistakes}}{\frac{n(n-1)}{2}}
+$$
+
+This produces a normalized ratio in $[0.0, 1.0]$ (formatted as a percentage in `--bench`), providing an objective basis for adaptive strategy selection.
+
+* **How it works:** Implemented in `sort_simple.c` and `sort_simple_helper.c` using a **Greedy Insertion Sort** approach. Stacks of size 2 or 3 are handled directly with minimal swaps and rotations (`sort_three_in_a`). For larger lists in simple mode, elements beyond the last 3 are pushed to stack `b` (`pb`), the remaining 3 elements in `a` are sorted, and elements from `b` are reinserted one by one into their exact sorted slot in `a` (`find_target_pos_in_a`) by greedily picking the node with the lowest combined rotation cost (`count_rotations_to_top`). A final rotation brings index `0` to the top of `a`.
+* **Justification:** Greedy cost-based insertion is straightforward to reason about and incurs minimal overhead on very small inputs or nearly sorted lists where quadratic behavior remains negligible.
 
 
-5. Makefile Rules
+* **How it works:** Implemented in `sort_medium.c` and `sort_medium_helper.c` using a **Chunk / Bucket Sort** strategy. The algorithm divides the normalized index range `[0, n - 1]` into chunks/buckets of size $\approx \lceil\sqrt{n}\rceil$ (`get_chunk_size`). It scans stack `a` for elements belonging to the current chunk `[min, min + step - 1]`, rotates the closest match to the top (`move_top_a` using `ra` or `rra`), and pushes it to `b` (`pb`). Once all chunks are transferred to `b`, `push_back_max()` repeatedly locates the maximum index in `b`, rotates it to the top via the shortest path (`rb` or `rrb`), and pushes it back to `a` (`pa`).
+* **Justification:** Grouping elements into $\sqrt{n}$ chunks constrains search and rotation distances to $\sqrt{n}$-sized windows across $n$ elements, delivering predictable $O(n\sqrt{n})$ scaling that bridges simple insertion and full logarithmic sorting.
 
-• make — Compiles the push_swap executable.
 
-• make clean — Removes all object (.o) files.
+* **How it works:** Implemented in `sort_complex.c` using an iterative **Bottom-Up Merge Sort**. Very small stacks ($n < 6$) are delegated to **Greedy Insertion Sort** (`sort_simple()`). For larger stacks, half the elements are pushed to stack `b` (`pb`), and a bottom-up merge process runs across doubling run lengths $w = 1, 2, 4, \dots < n$. During each pass, pairs of sorted runs from `a` and `b` are merged (`merge()` and `take()`) into alternating destination stacks (`to_a`) using `ra`, `rb`, `pa`, and `pb`.
+* **Justification:** Doubling sorted run widths on every pass requires $\lceil \log_2 n \rceil$ passes over $n$ elements, achieving $O(n \log n)$ asymptotic efficiency suited for large and heavily scrambled inputs.
 
-• make fclean — Removes all object files and compiled executables.
+### 4. Adaptive Strategy — Disorder-Based Dispatch (`--adaptive`, default)
 
-• make re — Performs a full recompilation (fclean followed by all).
+* **How it works:** Implemented in `adaptive.c`. It inspects the measured `disorder` ratio and dispatches to the corresponding sorting algorithm:
+  * `disorder < 0.2` $\rightarrow$ **Greedy Insertion Sort** (`sort_simple`, `"ADAPTIVE / O(n^2)"`)
+  * `0.2 <= disorder < 0.5` $\rightarrow$ **Chunk Sort** (`sort_medium`, `"ADAPTIVE / O(n√n)"`)
+  * `disorder >= 0.5` $\rightarrow$ **Merge Sort** (`sort_complex`, `"ADAPTIVE / O(nlogn)"`)
+* **Justification:** Matching the algorithm's complexity class to the input's actual disorder avoids unnecessary setup on nearly ordered stacks while guaranteeing scalable performance on randomized datasets.
 
-## Resources
+## Team Contributions
 
-### References
+* **`rualmasr`:** Handled core program architecture, build configuration (`Makefile` and header definitions), input parsing and validation, CLI flag management, indexing, disorder calculation, and the Greedy Insertion Sort (`simple`), Chunk / Bucket Sort (`medium`), and adaptive sorting strategies.
+* **`rawabdal`:** Implemented all stack manipulation operations (`push`, `swap`, `rotate`, and `reverse rotate`), the benchmarking initialization and reporting system, and the Bottom-Up Merge Sort (`complex`) strategy.
 
-[push_swap medium article on best algorithms to use](https://medium.com/@Selbouka/push-swap-easy-algorithm-56fd19bf2ee8)
+## Resources & AI Usage
 
-[push_swap toolkit - tests and visualizes results](https://github.com/anachiossi/push_swap_toolkit)
+### Classic References
 
-### AI Usage
+* 42 `push_swap` subject
+* [Push Swap Easy Algorithm — Medium](https://medium.com/@Selbouka/push-swap-easy-algorithm-56fd19bf2ee8)
+* [42 Cursus Guide — `push_swap`](https://42-cursus.gitbook.io/guide/2-rank-02/push_swap)
+* [Merge Sort — GeeksforGeeks](https://www.geeksforgeeks.org/dsa/merge-sort/)
+* [Understanding Time Complexity — GeeksforGeeks](https://www.geeksforgeeks.org/dsa/understanding-time-complexity-simple-examples/)
 
-AI was used solely for error-checking purposes and for researching code, algorithm, and logic concepts. It was not used to generate code or write solutions on our behalf.
+### Use of AI
 
-## Algorithm Selections
-
-Algorithms were chosen in terms of time complexity. Disorder is calculated first in order for the program to choose the most appropriate algorithm on the stack. Simple sorting is used for almost sorted stacks, using insertion sort (greedy), with an O(n^2) time complexity. Complex sorting is used for very unordered stacks. It uses merge sort with a time complecity of O(nlog(n)). Medium sorting is used for stacks that are somewhere in the middle. It uses chunk-based sorting with a time complexity of O(n√n).
+* AI tools were used for clarifying concepts and helping with simple tasks during the project, such as explaining sorting concepts and time complexity, and assisting with basic formatting and wording in this `README.md`. All code and core logic were written, integrated, and tested locally by the team.

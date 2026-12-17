@@ -56,18 +56,18 @@ static void	merge(t_merge *m, int la, int lb, int to_a)
 	}
 }
 
-static int	check(t_stack *a, t_stack *b, t_bench *bench)
+static int	check(t_stack **a, t_stack **b, t_bench *bench)
 {
 	int		n;
 
-	n = stack_size(a);
-	if (n < 6)
-	{
-		sort_simple(&a, &b, bench);
-		return (0);
-	}
+	n = stack_size(*a);
 	if (n < 2)
 		return (0);
+	if (n < 6)
+	{
+		sort_simple(a, b, bench);
+		return (0);
+	}
 	return (n);
 }
 
@@ -78,7 +78,7 @@ void	sort_complex(t_stack **a, t_stack **b, t_bench *bench)
 	int		w;
 	int		k;
 
-	n = check(*a, *b, bench);
+	n = check(a, b, bench);
 	m.a = a;
 	m.b = b;
 	m.bench = bench;
